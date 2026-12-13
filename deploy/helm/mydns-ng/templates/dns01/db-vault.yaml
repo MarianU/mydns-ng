@@ -66,9 +66,9 @@ spec:
         port:
           text: {{ .Values.dns01.db.vault.vso.port | quote }}
         user:
-          text: '{{ "{{ .username }}" }}'
+          text: '{{ `{{ get .Secrets "username" }}` }}'
         password:
-          text: '{{ "{{ .password }}" }}'
+          text: '{{ `{{ get .Secrets "password" }}` }}'
         database:
           text: {{ .Values.dns01.db.vault.vso.database | quote }}
 {{- end }}
