@@ -273,8 +273,8 @@ dns01:
       # lookup keys only (never created/changed here) - the mount + role must
       # pre-exist via the OpenBao config operator.
       crossplane:
-        # OpenBao database-engine mount path (e.g. "mariadb", "database").
-        mount: mariadb
+        # Shared OpenBao database-engine mount; override for other clusters.
+        mount: database
         # Name of the DB role on the mount. The VaultDynamicSecret reads
         # creds/<role>.
         role: mydns-webhook
